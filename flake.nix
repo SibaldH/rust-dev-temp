@@ -18,6 +18,11 @@
     fenixLib = fenix.packages.${system};
     rustToolchain = fenixLib.stable.toolchain;
   in {
+      templates.default = {
+        description = "Default rust flake";
+        path = ./.;
+      };
+
       packages.${system}.default = naerskLib.buildPackage {
         src = ./.;
         cargo = rustToolchain;
